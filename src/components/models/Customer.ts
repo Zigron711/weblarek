@@ -6,8 +6,8 @@ export class Customer {
   private email: string = '';
   private phone: string = '';
 
-  validator(): Record<string, string> {
-    const errors: Record<string, string> = {};
+  validator(): Partial<Record<keyof IBuyer, string>> {
+    const errors: Partial<Record<keyof IBuyer, string>> = {};
 
     if(!this.payment) {
       errors.payment = 'Укажите способ оплаты'

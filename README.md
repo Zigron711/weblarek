@@ -208,6 +208,7 @@ export interface IOrderResponse {
 `clearInfo(): void` - очистка полей.
 
 ### Слой коммуникации
+
 #### Запросы к серверу
 
 Поля класса:  
@@ -222,3 +223,259 @@ constructor(api: Api) {
 Методы класса:  
 `getProduct(): Promise<IProductResponse>` - получение с сервера объекта с массивом товаров.
 `postOrder(order: IOrder): Promise<IOrderResponse>` - передача данных серверу и получение ответа.
+
+## Слой представления
+Содержит описание основных сущностей, используемых в отображении данных.
+
+### Интерфейсы представления  
+
+#### Заголовок (IHeader)  
+Описывает количество товаров в корзине.  
+
+```
+interface IHeader {
+  counter: number; - счетчик товаров в корзине
+}
+```
+
+#### Заголовок (IGallery)  
+Описывает каталог товаров на главной странице.  
+
+```
+interface IGallery {
+  catalog: HTMLElement[]; - каталог товаров на странице
+}
+```
+
+#### Модальное окно (IModal)  
+Описывает информацию, отображаемую в модальном окне.  
+
+```
+interface IModal {
+  content: HTMLElement; - контент для модального окна
+}
+```
+
+#### Успешная покупка (ISuccess)  
+Описывает информацию, отображаемую при успешном списании.  
+
+```
+interface ISuccess {
+  total: number; - количество списанных синапсов
+}
+```
+
+#### Родительский тип карточек (IBaseCard)  
+Описывает общую информацию для товаров.  
+
+```
+interface IBaseCard {
+  title: string; - название товара
+  price: number | null; - цена товара
+}
+```
+
+#### Карточка товара каталога (ICardCatalog)  
+Описывает информацию о товаре в каталоге.  
+
+```
+interface ICardCatalog extends IBaseCard {
+  category: string; - категория товара
+  image: string; - изображение товара
+}
+```
+
+#### Карточка товара (ICardPreview)  
+Описывает полную информацию о товаре.  
+
+```
+interface ICardPreview extends IBaseCard {
+  category: string; - категория товара
+  image: string; - изображение товара
+  description: string; - описание товара
+  inCart: boolean; - наличие товара в корзине
+}
+```
+
+#### Карточка товара корзины (ICardBasket)  
+Описывает краткую информацию о товаре в корзине.  
+
+```
+interface ICardBasket extends IBaseCard {
+  index: number; - индекс товара в корзине
+}
+```
+
+#### Корзина (IBasket)  
+Описывает информацию о корзине.  
+
+```
+interface IBasket {
+  list: HTMLElement[]; - список товаров
+  price: number; - итоговая стоимость корзины
+}
+```
+
+#### Родительский тип форм (IForm)  
+Описывает общую информацию для обоих форм.  
+
+```
+interface IForm {
+  errors?: string; - ошибки
+}
+```
+
+#### Заказ (IOrderForm)  
+Описывает информацию о заказе.  
+
+```
+interface IOrderForm extends IForm {
+  payment: TPayment; - способ оплаты
+  address: string; - адрес
+}
+```
+
+#### Контакты (IContactsForm)  
+Описывает информацию о контактах.  
+
+```
+interface IContactsForm extends IForm {
+  email: string; - почта
+  phone: string; - телефон
+}
+```
+
+### Модули представления  
+
+#### Header  
+Отвечает за отображение счетчика товаров корзины  
+
+Поля класса:  
+`basketButton: HTMLButtonElement`  
+`counterElement: HTMLElement`
+
+Методы класса:  
+`set counter (value: number)`  
+
+#### Gallery  
+Отвечает за отображение товаров в каталоге  
+
+Поля класса:  
+`catalogElement: HTMLElement`  
+
+Методы класса:  
+`set catalog(items: HTMLElement[])`
+
+#### Modal  
+Отвечает за отображение товаров в каталоге  
+
+Поля класса:  
+`closeButton: HTMLButtonElement`  
+`modalContent: HTMLElement`  
+
+Методы класса:  
+`set content (element: HTMLElement)`  
+
+#### Success  
+Отвечает за отображение модального окна успешного оформления заказа  
+
+Поля класса:  
+`descriptionElement: HTMLElement`  
+`buttonElement: HTMLButtonElement`  
+
+Методы класса:  
+`set total (value: number )`  
+
+#### CardBase  
+Описывает общие поля и методы для всех карточек  
+
+Поля класса:  
+`titleElement: HTMLElement` - элемент названия товара  
+`priceElement: HTMLElement` - элемент цены товара  
+
+Методы класса:  
+`set title(value: string)`  
+`set price(value: number | null)`  
+
+#### CardCatalog  
+Отвечает за отображение карточки в каталоге  
+
+Поля класса:  
+`categoryElement: HTMLElement` - элемент категории товара  
+`imageElement: HTMLImageElement` - элемент изображения товара  
+
+Методы класса:  
+`set category(value: string)`  
+`set image (value: string)`  
+
+#### CardPreview  
+Отвечает за превью отобржение карточки  
+
+Поля класса:  
+`categoryElement: HTMLElement` - элемент категории товара  
+`imageElement: HTMLImageElement` - элемент изображения товара  
+`textElement: HTMLElement` - элемент описания товара  
+`buttonElement: HTMLButtonElement` - элемент кнопки  
+
+Методы класса:  
+`set category(value: string)`  
+`set image (value: string)`  
+`set text  (value: string)`
+`ser inCart(value: boolean)`
+
+#### CardBasket  
+Отвечает за оотбражение карточки в корзине  
+
+Поля класса:  
+`indexElement: HTMLElement ` - элемент id товара  
+`buttonElement: HTMLButtonElement` - элемент кнопки  
+
+Методы класса:  
+`set index(value: number)`  
+
+#### Basket  
+Отвечает за отображение корзины  
+
+Поля класса:  
+`listElement: HTMLElement` - список товаров  
+`priceElement: HTMLElement` - стоимость корзины  
+`buttonElement: HTMLButtonElement` - элемент кнопки  
+
+Методы класса:  
+`set list (val: HTMLElement[]) `  
+`set price (val: number)`  
+
+
+#### BaseForm  
+Описывает общие элементы и методы форм  
+
+Поля класса:  
+`formElement: HTMLFormElement` - элемент формы
+`buttonElement: HTMLButtonElement` - кнопка отправки
+`errorsElement: HTMLElement` - элемент ошибок
+
+Методы класса:  
+`set errors(value: string)`  
+
+#### OrderForm extends BaseForm
+Описывает общие элементы и методы форм  
+
+Поля класса:  
+`cardButton: HTMLButtonElement ` - кнопка безнала
+`cashButton: HTMLButtonElement ` - кнопка налички
+`addressElement: HTMLInputElement ` - элемент адреса
+
+Методы класса:  
+`set payment(value: TPayment)` - записьспособа оплаты
+`set address(value: string)` - запись адреса
+
+#### ContactsForm extends BaseForm
+Описывает общие элементы и методы форм  
+
+Поля класса:  
+`emailElement: HTMLInputElement` - поле почты
+`phoneElement: HTMLInputElement` - поле номера
+
+Методы класса:  
+`set email(value: string)` - запись почты
+`set phone(value: string)` - запись номера
