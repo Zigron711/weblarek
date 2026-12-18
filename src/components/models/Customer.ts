@@ -1,10 +1,17 @@
 import { IBuyer, TPayment } from "../../types";
+import { IEvents } from "../base/Events";
 
 export class Customer {
   private payment: TPayment = '';
   private address: string = '';
   private email: string = '';
   private phone: string = '';
+
+  protected events: IEvents;
+    
+    constructor(events: IEvents) {
+      this.events = events;
+    }
 
   validator(): Partial<Record<keyof IBuyer, string>> {
     const errors: Partial<Record<keyof IBuyer, string>> = {};
@@ -27,12 +34,16 @@ export class Customer {
   setInfo(data: Partial<IBuyer>): void {
     if(data.payment !== undefined) {
       this.payment = data.payment;
+      this.events.emit('info:changed');
     }if(data.address !== undefined) {
       this.address = data.address;
+      this.events.emit('info:changed');
     }if(data.email !== undefined) {
       this.email = data.email;
+      this.events.emit('info:changed');
     }if(data.phone !== undefined) {
       this.phone = data.phone;
+      this.events.emit('info:changed');
     }
   }
 
@@ -45,5 +56,6 @@ export class Customer {
     this.address = '';
     this.email = '';
     this.phone = '';
+    this.events.emit('info:changed');
   }
 }

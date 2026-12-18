@@ -279,7 +279,7 @@ interface IBaseCard {
 Описывает информацию о товаре в каталоге.  
 
 ```
-interface ICardCatalog extends IBaseCard {
+interface ICardCatalog{
   category: string; - категория товара
   image: string; - изображение товара
 }
@@ -289,11 +289,12 @@ interface ICardCatalog extends IBaseCard {
 Описывает полную информацию о товаре.  
 
 ```
-interface ICardPreview extends IBaseCard {
+interface ICardPreview{
   category: string; - категория товара
   image: string; - изображение товара
-  description: string; - описание товара
-  inCart: boolean; - наличие товара в корзине
+  text: string; - описание товара
+  buttonText: string; - текст кнопки
+  buttonDisabled: boolean; - состояние кнопки
 }
 ```
 
@@ -301,7 +302,7 @@ interface ICardPreview extends IBaseCard {
 Описывает краткую информацию о товаре в корзине.  
 
 ```
-interface ICardBasket extends IBaseCard {
+interface ICardBasket{
   index: number; - индекс товара в корзине
 }
 ```
@@ -320,8 +321,9 @@ interface IBasket {
 Описывает общую информацию для обоих форм.  
 
 ```
-interface IForm {
-  errors?: string; - ошибки
+interface IForm {  
+  errors?: string; - ошибки  
+  valid: boolean;
 }
 ```
 
@@ -329,9 +331,9 @@ interface IForm {
 Описывает информацию о заказе.  
 
 ```
-interface IOrderForm extends IForm {
-  payment: TPayment; - способ оплаты
-  address: string; - адрес
+interface IOrderForm {  
+  payment: TPayment; - способ оплаты  
+  address: string; - адрес  
 }
 ```
 
@@ -339,7 +341,7 @@ interface IOrderForm extends IForm {
 Описывает информацию о контактах.  
 
 ```
-interface IContactsForm extends IForm {
+interface IContactsForm {
   email: string; - почта
   phone: string; - телефон
 }
@@ -351,40 +353,43 @@ interface IContactsForm extends IForm {
 Отвечает за отображение счетчика товаров корзины  
 
 Поля класса:  
-`basketButton: HTMLButtonElement`  
-`counterElement: HTMLElement`
+`basketButton: HTMLButtonElement` - кнопка открытия корзины  
+`counterElement: HTMLElement` - количество товаров
 
 Методы класса:  
-`set counter (value: number)`  
+`set counter (value: number)` - записывает количество в счетчик  
 
 #### Gallery  
 Отвечает за отображение товаров в каталоге  
 
 Поля класса:  
-`catalogElement: HTMLElement`  
+`catalogElement: HTMLElement` - контейнер карточек  
 
 Методы класса:  
-`set catalog(items: HTMLElement[])`
+`set catalog(items: HTMLElement[])` - записывает список карточек
 
 #### Modal  
 Отвечает за отображение товаров в каталоге  
 
 Поля класса:  
-`closeButton: HTMLButtonElement`  
-`modalContent: HTMLElement`  
+`closeButton: HTMLButtonElement` - кнопка закрытия модального окна  
+`modalContent: HTMLElement` - контент окна  
 
 Методы класса:  
-`set content (element: HTMLElement)`  
+`set content (element: HTMLElement)` - записывает контент модального окна  
+`open(): void` - открывает окно  
+`close(): void` - закрывает окно  
+`render(data: IModal)` - отображает содержимое + открывает окно  
 
 #### Success  
 Отвечает за отображение модального окна успешного оформления заказа  
 
 Поля класса:  
-`descriptionElement: HTMLElement`  
-`buttonElement: HTMLButtonElement`  
+`descriptionElement: HTMLElement` - информация о сумме  
+`buttonElement: HTMLButtonElement` - кнопка закрытия  
 
 Методы класса:  
-`set total (value: number )`  
+`set total (value: number )` - записывает итоговую сумму  
 
 #### CardBase  
 Описывает общие поля и методы для всех карточек  
@@ -397,7 +402,7 @@ interface IContactsForm extends IForm {
 `set title(value: string)`  
 `set price(value: number | null)`  
 
-#### CardCatalog  
+#### CardCatalog extends CardBase  
 Отвечает за отображение карточки в каталоге  
 
 Поля класса:  
@@ -408,7 +413,7 @@ interface IContactsForm extends IForm {
 `set category(value: string)`  
 `set image (value: string)`  
 
-#### CardPreview  
+#### CardPreview extends CardBase  
 Отвечает за превью отобржение карточки  
 
 Поля класса:  
@@ -418,12 +423,13 @@ interface IContactsForm extends IForm {
 `buttonElement: HTMLButtonElement` - элемент кнопки  
 
 Методы класса:  
-`set category(value: string)`  
+`set category(value: string)` 
 `set image (value: string)`  
-`set text  (value: string)`
-`ser inCart(value: boolean)`
+`set text (value: string)`
+`set buttonText(value: string)`
+`set buttonDisabled(value: boolean)`
 
-#### CardBasket  
+#### CardBasket extends CardBase  
 Отвечает за оотбражение карточки в корзине  
 
 Поля класса:  
@@ -442,7 +448,7 @@ interface IContactsForm extends IForm {
 `buttonElement: HTMLButtonElement` - элемент кнопки  
 
 Методы класса:  
-`set list (val: HTMLElement[]) `  
+`set list (items: HTMLElement[]) `  
 `set price (val: number)`  
 
 
@@ -450,32 +456,55 @@ interface IContactsForm extends IForm {
 Описывает общие элементы и методы форм  
 
 Поля класса:  
-`formElement: HTMLFormElement` - элемент формы
-`buttonElement: HTMLButtonElement` - кнопка отправки
-`errorsElement: HTMLElement` - элемент ошибок
+`formElement: HTMLFormElement` - элемент формы  
+`buttonElement: HTMLButtonElement` - кнопка отправки  
+`errorsElement: HTMLElement` - элемент ошибок  
 
 Методы класса:  
 `set errors(value: string)`  
+`set valid(value: boolean)`  
 
 #### OrderForm extends BaseForm
 Описывает общие элементы и методы форм  
 
 Поля класса:  
-`cardButton: HTMLButtonElement ` - кнопка безнала
-`cashButton: HTMLButtonElement ` - кнопка налички
-`addressElement: HTMLInputElement ` - элемент адреса
+`cardButton: HTMLButtonElement ` - кнопка безнала  
+`cashButton: HTMLButtonElement ` - кнопка налички  
+`addressElement: HTMLInputElement ` - элемент адреса  
 
 Методы класса:  
-`set payment(value: TPayment)` - записьспособа оплаты
-`set address(value: string)` - запись адреса
+`set payment(value: TPayment)` - записьспособа оплаты  
+`set address(value: string)` - запись адреса  
 
 #### ContactsForm extends BaseForm
 Описывает общие элементы и методы форм  
 
 Поля класса:  
-`emailElement: HTMLInputElement` - поле почты
-`phoneElement: HTMLInputElement` - поле номера
+`emailElement: HTMLInputElement` - поле почты  
+`phoneElement: HTMLInputElement` - поле номера  
 
 Методы класса:  
-`set email(value: string)` - запись почты
-`set phone(value: string)` - запись номера
+`set email(value: string)` - запись почты  
+`set phone(value: string)` - запись номера  
+
+## Презентер
+отвечает за взаимодействие между слоями Model и View  
+
+### События
+`catalog:changed` - обновление каталога товаров на странице  
+`card:selected` - открытие описания товара  
+`modal:closed` - закрытие модального окна  
+`basket:opened` - открытие корзины  
+`card:action` - добавление и удаление товара из корзины  
+`cart:changed` - отображение содержимого корзины  
+`basket:arranged` - открытие первой формы  
+`order:changed` - обновление оплаты и адреса  
+`contacts:changed` - обновление телефона и почты  
+`order:submitted` - отображение второй формы  
+`contacts:submitted` - отправка заказа на сервер  
+
+### Методы
+`renderPreview(item: IProduct)` - рендерит данные выбранного товара для отображения  
+`renderBasket()` - рендерит списое товаров в корзине + общая стоимость  
+`formOrederRender()` - рендерит первую форму  
+`formContactsRender()` - рендерит вторую форму  
