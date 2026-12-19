@@ -44,7 +44,10 @@ const orderForm = new OrderForm(events, cloneTemplate<HTMLFormElement>('#order')
 
 const contactsForm = new ContactsForm(events, cloneTemplate<HTMLFormElement>('#contacts'));
 
-const success = new Success(events, cloneTemplate<HTMLElement>('#success'));
+const success = new Success(cloneTemplate<HTMLElement>('#success'), () => {
+  modal.close();
+  productsModel.selectedProduct = null;
+});
 
 const apiArr = orderModel.getProduct();
 
@@ -78,39 +81,34 @@ function renderBasket() {
         price: item.price,
         index: id + 1,
       }));
-  modal.render({
-    content: basket.render({
-      list: basketProducts,
-      price: cart.getPrice(),
-      buttonDisabled
-    }),
+  return basket.render({
+    list: basketProducts,
+    price: cart.getPrice(),
+    buttonDisabled
   })
 }
 
 function formOrederRender() {
   const userInformation = customer.getInfo();
   const errors = customer.validator();
-  return orderForm.render({
+  orderForm.render({
     payment: userInformation.payment,
     address: userInformation.address,
     errors: errors.address || errors.payment,
-    valid: Boolean(errors.address || errors.payment)
+    valid: !Boolean(errors.address || errors.payment)
   })
 }
 
 function formContactsRender() {
   const userInformation = customer.getInfo();
   const errors = customer.validator();
-  return contactsForm.render({
+  contactsForm.render({
     email: userInformation.email,
     phone: userInformation.phone,
     errors: errors.email || errors.phone,
-    valid: Boolean(errors.email || errors.phone)
+    valid: !Boolean(errors.email || errors.phone)
   })
 }
-
-let selectedProduct: IProduct | null = null;
-let selectedBasket = false;
 
 const gallery = new Gallery(ensureElement<HTMLElement>('.gallery'));
 
@@ -128,53 +126,54 @@ events.on('catalog:changed', () => {
 });
 
 events.on('card:selected', (item: IProduct) => {
-  selectedProduct = item;
+  productsModel.selectedProduct = item;
+});
+
+events.on('catalog:selected', (item: IProduct) => {
   modal.render({
     content: renderPreview(item)
   });
-});
+})
 
 events.on('modal:closed', () => {
-  selectedProduct = null;
-  selectedBasket = false;
-  modal.close();
+  productsModel.selectedProduct = null;
 })
 
 events.on('basket:opened', () => {
-  selectedProduct = null;
-  selectedBasket = true;
-  renderBasket();
+  productsModel.selectedProduct = null;
+  modal.render({ content: renderBasket() })
 })
 
 events.on('card:action', () => {
-  if(!selectedProduct) {
+  if(!productsModel.selectedProduct) {
     return;
   }
-  if(cart.hasItem(selectedProduct.id)){
-    cart.removeItem(selectedProduct);
+  if(cart.hasItem(productsModel.selectedProduct.id)){
+    cart.removeItem(productsModel.selectedProduct);
   }else{
-    cart.addItem(selectedProduct);
+    cart.addItem(productsModel.selectedProduct);
   }
+  modal.close();
+  productsModel.selectedProduct = null;
 })
 
 events.on('cart:changed', () => {
   header.render({
     counter: cart.getCount()
   })
-  if(selectedProduct){
-    renderPreview(selectedProduct);
-  }
-  if(selectedBasket){
-    renderBasket();
-  }
+  renderBasket();
 })
 
 events.on('basket:arranged', () => {
-  selectedBasket = false;
   modal.render({
-    content: formOrederRender()
+    content: orderForm.render()
   })
 })
+
+events.on('info:changed', () => {
+  formOrederRender();
+  formContactsRender();
+});
 
 events.on('order:changed', (item: {field: string, value: string}) => {
   if(item.field === 'payment'){
@@ -183,7 +182,6 @@ events.on('order:changed', (item: {field: string, value: string}) => {
   if(item.field === 'address'){
     customer.setInfo({address: item.value as TPayment})
   }
-  formOrederRender();
 })
 
 events.on('contacts:changed', (item: {field: string, value: string}) => {
@@ -193,12 +191,11 @@ events.on('contacts:changed', (item: {field: string, value: string}) => {
   if(item.field === 'phone'){
     customer.setInfo({phone: item.value as TPayment})
   }
-  formContactsRender()
 })
 
 events.on('order:submitted', () => {
   modal.render({
-    content: formContactsRender()
+    content: contactsForm.render()
   })
 })
 

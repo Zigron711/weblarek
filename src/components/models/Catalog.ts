@@ -25,10 +25,12 @@ export class Catalog {
     return hasItem;
   }
 
-  set selectedProduct(product: IProduct) {
+  set selectedProduct(product: IProduct | null) {
     this._selectedProduct = product;
 
-    this.events.emit('product:selected', product);
+    if (product) {
+      this.events.emit('catalog:selected', product);
+    }
   }
 
   get selectedProduct(): IProduct | null {

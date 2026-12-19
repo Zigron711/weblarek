@@ -32,6 +32,6 @@ export abstract class BaseForm<T = object> extends Component<IBaseForm & T> {
   }
 
   protected set valid(value: boolean) {
-    this.buttonElement.disabled = value;
+    this.buttonElement.disabled = !value;
   }
 }

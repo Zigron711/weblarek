@@ -19,11 +19,13 @@ export class Modal extends Component<IModal> {
     this.modalContent = ensureElement<HTMLElement>('.modal__content', this.container);
 
     this.closeButton.addEventListener('click', () => {
+      this.close();
       this.events.emit('modal:closed');
     })
 
     this.container.addEventListener('click', (e) => {
       if (e.target === this.container) {
+        this.close();
         this.events.emit('modal:closed');
       }
     });

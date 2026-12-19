@@ -349,18 +349,24 @@ interface IContactsForm {
 
 ### Модули представления  
 
-#### Header  
+#### Header extends Component<IHeader>  
 Отвечает за отображение счетчика товаров корзины  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement)` - принимает брокер событий и корневой элемент шапки  
 
 Поля класса:  
 `basketButton: HTMLButtonElement` - кнопка открытия корзины  
-`counterElement: HTMLElement` - количество товаров
+`counterElement: HTMLElement` - количество товаров  
 
 Методы класса:  
 `set counter (value: number)` - записывает количество в счетчик  
 
-#### Gallery  
+#### Gallery extends Component<IGallery>  
 Отвечает за отображение товаров в каталоге  
+
+Конструктор:  
+`constructor(container: HTMLElement)` - принимает корневой элемент галереи   
 
 Поля класса:  
 `catalogElement: HTMLElement` - контейнер карточек  
@@ -368,8 +374,11 @@ interface IContactsForm {
 Методы класса:  
 `set catalog(items: HTMLElement[])` - записывает список карточек
 
-#### Modal  
+#### Modal extends Component<IModal>  
 Отвечает за отображение товаров в каталоге  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement)` - принимает брокер событий и корневой элемент  
 
 Поля класса:  
 `closeButton: HTMLButtonElement` - кнопка закрытия модального окна  
@@ -381,8 +390,11 @@ interface IContactsForm {
 `close(): void` - закрывает окно  
 `render(data: IModal)` - отображает содержимое + открывает окно  
 
-#### Success  
+#### Success extends Component<ISuccess>  
 Отвечает за отображение модального окна успешного оформления заказа  
+
+Конструктор:  
+`constructor(container: HTMLElement, click: () => void)` - принимает контейнер и колбек нажатия  
 
 Поля класса:  
 `descriptionElement: HTMLElement` - информация о сумме  
@@ -391,8 +403,11 @@ interface IContactsForm {
 Методы класса:  
 `set total (value: number )` - записывает итоговую сумму  
 
-#### CardBase  
+#### CardBase<T = object> extends Component<IBaseCard & T>  
 Описывает общие поля и методы для всех карточек  
+
+Конструктор:  
+`constructor(container: HTMLElement)` - принимает корневой элемент карточки
 
 Поля класса:  
 `titleElement: HTMLElement` - элемент названия товара  
@@ -402,8 +417,11 @@ interface IContactsForm {
 `set title(value: string)`  
 `set price(value: number | null)`  
 
-#### CardCatalog extends CardBase  
+#### CardCatalog extends CardBase<ICardCatalog>  
 Отвечает за отображение карточки в каталоге  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement, onClick: () => void)` - принимает брокер, контейнер и колбэк клика по карточке  
 
 Поля класса:  
 `categoryElement: HTMLElement` - элемент категории товара  
@@ -413,8 +431,11 @@ interface IContactsForm {
 `set category(value: string)`  
 `set image (value: string)`  
 
-#### CardPreview extends CardBase  
+#### CardPreview extends CardBase<ICardPreview>  
 Отвечает за превью отобржение карточки  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement)` - принимает брокер и контейнер
 
 Поля класса:  
 `categoryElement: HTMLElement` - элемент категории товара  
@@ -429,8 +450,11 @@ interface IContactsForm {
 `set buttonText(value: string)`
 `set buttonDisabled(value: boolean)`
 
-#### CardBasket extends CardBase  
+#### CardBasket extends CardBase<ICardBasket>  
 Отвечает за оотбражение карточки в корзине  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement, removeCard: () => void)` - принимает брокер, контейнер и колбэк удаления
 
 Поля класса:  
 `indexElement: HTMLElement ` - элемент id товара  
@@ -439,8 +463,11 @@ interface IContactsForm {
 Методы класса:  
 `set index(value: number)`  
 
-#### Basket  
+#### Basket extends Component<IBasket>  
 Отвечает за отображение корзины  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement)` - принимает брокер и контейнер корзины  
 
 Поля класса:  
 `listElement: HTMLElement` - список товаров  
@@ -452,8 +479,11 @@ interface IContactsForm {
 `set price (val: number)`  
 
 
-#### BaseForm  
+#### BaseForm<T = object> extends Component<IBaseForm & T>  
 Описывает общие элементы и методы форм  
+
+Конструктор:  
+`constructor(events: IEvents, container: HTMLElement, eventName: string)` - принимает брокер, корневой элемент формы и имя события  
 
 Поля класса:  
 `formElement: HTMLFormElement` - элемент формы  
@@ -464,8 +494,11 @@ interface IContactsForm {
 `set errors(value: string)`  
 `set valid(value: boolean)`  
 
-#### OrderForm extends BaseForm
+#### OrderForm extends BaseForm<IOrderForm>  
 Описывает общие элементы и методы форм  
+
+Конструктор:
+`constructor(events: IEvents, container: HTMLElement)` - принимает бркер и контейнер формы
 
 Поля класса:  
 `cardButton: HTMLButtonElement ` - кнопка безнала  
@@ -476,8 +509,11 @@ interface IContactsForm {
 `set payment(value: TPayment)` - записьспособа оплаты  
 `set address(value: string)` - запись адреса  
 
-#### ContactsForm extends BaseForm
+#### ContactsForm extends BaseForm<IContactsForm>  
 Описывает общие элементы и методы форм  
+
+Конструктор:
+`constructor(events: IEvents, container: HTMLElement)` - принимает бркер и контейнер формы
 
 Поля класса:  
 `emailElement: HTMLInputElement` - поле почты  
